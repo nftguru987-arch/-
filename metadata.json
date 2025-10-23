@@ -1,0 +1,7 @@
+{
+  "name": "Gemini AI Studio",
+  "description": "An all-in-one web application to explore the capabilities of the Gemini API, featuring chat, image generation and editing, complex problem solving, grounded search, and text-to-speech.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
