@@ -133,35 +133,37 @@ const ImageStudio = () => {
         <p className="text-text-secondary">Powered by Gemini 2.5 Flash image editing workflow.</p>
       </div>
 
-      {showApiKeyNotice && (
-        <div className="bg-card border border-border rounded-lg p-4 relative">
-          <button
-            onClick={() => setShowApiKeyNotice(false)}
-            className="absolute top-3 right-3 text-text-secondary hover:text-text-main"
-            aria-label="Dismiss API key notice"
-          >
-            ×
-          </button>
-          <h3 className="font-semibold text-text-main">API KEY REQUIRED</h3>
-          <p className="text-sm text-text-secondary mt-1">
-            To use Nano Banana Web, select a valid key linked to a Gemini 2.5 Flash project in Google AI Studio.
-          </p>
-          <div className="mt-3">
-            <label htmlFor="gemini-api-key" className="block text-sm font-medium text-text-secondary mb-2">
-              API key (Gemini free version)
-            </label>
-            <input
-              id="gemini-api-key"
-              type="password"
-              value={apiKey}
-              onChange={(e) => setApiKey(e.target.value)}
-              placeholder="Paste API key"
-              className="w-full bg-background border border-border rounded-lg p-3 text-text-main placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-primary"
-              autoComplete="off"
-            />
+      <div className="bg-card border border-border rounded-lg p-4">
+        {showApiKeyNotice && (
+          <div className="relative">
+            <button
+              onClick={() => setShowApiKeyNotice(false)}
+              className="absolute top-0 right-0 text-text-secondary hover:text-text-main"
+              aria-label="Dismiss API key notice"
+            >
+              ×
+            </button>
+            <h3 className="font-semibold text-text-main pr-6">API KEY REQUIRED</h3>
+            <p className="text-sm text-text-secondary mt-1">
+              To use Nano Banana Web, select a valid key linked to a Gemini 2.5 Flash project in Google AI Studio.
+            </p>
           </div>
+        )}
+        <div className={showApiKeyNotice ? 'mt-3' : ''}>
+          <label htmlFor="gemini-api-key" className="block text-sm font-medium text-text-secondary mb-2">
+            API key (Gemini free version)
+          </label>
+          <input
+            id="gemini-api-key"
+            type="password"
+            value={apiKey}
+            onChange={(e) => setApiKey(e.target.value)}
+            placeholder="Paste API key"
+            className="w-full bg-background border border-border rounded-lg p-3 text-text-main placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-primary"
+            autoComplete="off"
+          />
         </div>
-      )}
+      </div>
 
       <div className="flex justify-center gap-2 p-2 bg-card rounded-full border border-border w-max mx-auto">
         <button onClick={() => setMode('edit')} className={`px-6 py-2 rounded-full font-semibold transition-colors ${mode === 'edit' ? 'bg-primary text-white' : 'text-text-secondary'}`}>Magic Editor</button>
